@@ -1,0 +1,23 @@
+{
+  "cls_threshold": 0.27999999999999997,
+  "cls_accuracy": 0.8432837808763716,
+  "cls_precision": 0.5021753681392236,
+  "cls_recall": 0.4689367797382642,
+  "cls_f1": 0.48498723965873664,
+  "cls_roc_auc": 0.7806479199074026,
+  "cls_pr_auc": 0.5387779311308071,
+  "reg_mae_min": 11.205763816833496,
+  "reg_rmse_min": 35.551790525518015,
+  "reg_r2": 0.15237641334533691,
+  "reg_median_ae_min": 5.074473857879639,
+  "model": "gru",
+  "kind": "gru",
+  "seq_steps": 3,
+  "epochs_run": 21,
+  "train_time_s": 373.3936982154846,
+  "infer_ms_per_flight": 0.00401956816424159,
+  "params": 53470,
+  "model_size_mb": 0.7289295196533203,
+  "n_train": 1933763,
+  "gpu": true
+}

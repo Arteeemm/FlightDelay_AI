@@ -1,0 +1,12 @@
+tensorflow>=2.16
+numpy
+pandas
+pyarrow
+scikit-learn
+matplotlib
+requests
+tzdata
+nbformat
+nbclient
+ipykernel
+streamlit>=1.40

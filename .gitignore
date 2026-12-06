@@ -1,0 +1,27 @@
+# секреты — ключ AeroDataBox хранится только локально
+.env
+.env.*
+!.env.example
+
+# окружение и служебное
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/settings.local.json
+
+# большие данные: собираются скриптами (см. README)
+data/raw/
+data/processed_v2/arrays/
+data/processed_v2/arrays.zip
+data/processed_v2/flights.parquet
+data/processed_v2/grid.npz
+data/live_cache/
+data/*.log
+
+# предсказания на тесте (большие, пересчитываются ноутбуками)
+models/**/test_predictions.npz
+models_v2/**/test_predictions.npz
+
+# архивы для Colab
+*.zip

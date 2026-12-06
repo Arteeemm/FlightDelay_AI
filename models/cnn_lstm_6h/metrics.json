@@ -1,0 +1,23 @@
+{
+  "cls_threshold": 0.27999999999999997,
+  "cls_accuracy": 0.847908449189095,
+  "cls_precision": 0.5193918990322921,
+  "cls_recall": 0.44799791653102417,
+  "cls_f1": 0.481060447166408,
+  "cls_roc_auc": 0.7794788828286754,
+  "cls_pr_auc": 0.5348390774901817,
+  "reg_mae_min": 11.38766098022461,
+  "reg_rmse_min": 35.70331304655073,
+  "reg_r2": 0.1451358199119568,
+  "reg_median_ae_min": 5.376987457275391,
+  "model": "cnn_lstm_6h",
+  "kind": "cnn_lstm",
+  "seq_steps": 6,
+  "epochs_run": 13,
+  "train_time_s": 234.1264522075653,
+  "infer_ms_per_flight": 0.003622111371175461,
+  "params": 50462,
+  "model_size_mb": 0.6964836120605469,
+  "n_train": 1933763,
+  "gpu": true
+}

@@ -1,0 +1,18 @@
+{
+  "cls_threshold": 0.24,
+  "cls_accuracy": 0.7265641115059305,
+  "cls_precision": 0.4709494382169643,
+  "cls_recall": 0.6373973132137551,
+  "cls_f1": 0.5416750781134656,
+  "cls_roc_auc": 0.7676562596484334,
+  "cls_pr_auc": 0.5922109666308447,
+  "reg_mae_min": 21.207069316545276,
+  "reg_rmse_min": 51.11872514682988,
+  "reg_r2": 0.131525373385998,
+  "reg_median_ae_min": 10.615369973232681,
+  "model": "HistGradientBoosting",
+  "infer_ms_per_flight": 0.16097611918062124,
+  "kind": "baseline",
+  "train_time_s": 334.9775331020355,
+  "n_train": 1000000
+}

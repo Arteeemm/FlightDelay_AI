@@ -1,0 +1,21 @@
+{
+  "cls_threshold": 0.24999999999999994,
+  "cls_accuracy": 0.7356967368009028,
+  "cls_precision": 0.4839158237352013,
+  "cls_recall": 0.6409906859495049,
+  "cls_f1": 0.5514867824612137,
+  "cls_roc_auc": 0.7773267328631129,
+  "cls_pr_auc": 0.6103739711173504,
+  "reg_mae_min": 18.877159118652344,
+  "reg_rmse_min": 51.57570380185083,
+  "reg_r2": 0.11592847108840942,
+  "reg_median_ae_min": 7.322010040283203,
+  "model": "ensemble",
+  "infer_ms_per_flight": 0.013749396843600825,
+  "kind": "ensemble",
+  "members": [
+    "gru",
+    "lstm",
+    "cnn_lstm"
+  ]
+}

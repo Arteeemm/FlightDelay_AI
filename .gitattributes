@@ -1,0 +1,5 @@
+* text=auto
+*.keras binary
+*.npz binary
+*.parquet binary
+*.png binary
