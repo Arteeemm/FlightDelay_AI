@@ -109,6 +109,20 @@ def fetch_metar(iata, hours=8):
     return data
 
 
+def cached_snapshot(iata):
+    """Последний сохранённый ответ табло и METAR: (data, fetched_at, metar) или None."""
+    fp, mp = _cache(f"fids_{iata}.json"), _cache(f"metar_{iata}.json")
+    if not fp.exists():
+        return None
+    c = json.loads(fp.read_text(encoding="utf-8"))
+    metar = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else []
+    return c["data"], c["fetched_at"], metar
+
+
+def cached_airports():
+    return sorted(p.stem.split("_", 1)[1] for p in CACHE_DIR.glob("fids_*.json"))
+
+
 # ============================================================================ разбор
 def _t(d, kind="local"):
     """DateTimeContract -> наивное время (local — местное время аэропорта, utc — UTC)."""
@@ -415,14 +429,24 @@ class LiveBoard:
         from features import reg_to_minutes
         return p.ravel(), reg_to_minutes(r.ravel())
 
-    def board(self, iata, model_name, force=False, now_local=None):
+    def board(self, iata, model_name, force=False, now_local=None, offline=False):
+        """offline=True — табло из последнего сохранённого ответа (без запросов к API),
+        «сейчас» = момент, когда этот ответ был получен."""
         tz = ZoneInfo(AIRPORTS[iata])
-        now_local = now_local or pd.Timestamp(datetime.now(timezone.utc).astimezone(tz).replace(tzinfo=None))
-        data, fetched = fetch_fids(iata, now_local, force=force)
+        if offline:
+            c = cached_snapshot(iata)
+            if c is None:
+                raise LiveError(f"Для {iata} нет сохранённого табло — нужен хотя бы один запрос с интернетом.")
+            data, fetched, metar_raw = c
+            now_local = pd.Timestamp(datetime.fromtimestamp(fetched, tz).replace(tzinfo=None))
+        else:
+            now_local = now_local or pd.Timestamp(datetime.now(timezone.utc).astimezone(tz).replace(tzinfo=None))
+            data, fetched = fetch_fids(iata, now_local, force=force)
+            metar_raw = fetch_metar(iata)
         dep, arr = parse_fids(data, iata, self.carriers)
-        metar = parse_metar(fetch_metar(iata), AIRPORTS[iata])
+        metar = parse_metar(metar_raw, AIRPORTS[iata])
         up, raw = build_live_inputs(iata, dep, arr, metar, now_local, self.tables)
-        info = {"now_local": now_local, "fetched_at": datetime.fromtimestamp(fetched, tz).replace(tzinfo=None),
+        info = {"now_local": now_local, "offline": offline, "fetched_at": datetime.fromtimestamp(fetched, tz).replace(tzinfo=None),
                 "n_dep_raw": len(data.get("departures") or []), "n_dep": len(dep), "n_arr": len(arr),
                 "window": raw[0] if len(raw) else None, "cells": _hour_cells(now_local)}
         if len(up):

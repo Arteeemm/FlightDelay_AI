@@ -6,3 +6,10 @@ headless = true
 
 [theme]
 base = "dark"
+primaryColor = "#f5b942"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#141d30"
+textColor = "#e6e9ef"
+borderColor = "#24304a"
+showWidgetBorder = true
+baseRadius = "10px"
